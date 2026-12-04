@@ -42,7 +42,13 @@ import employeeRoutes from './routes/employee'
 import adminStaffRoutes from './routes/adminStaff'
 import { adminPartnersRouter, publicPartnersRouter } from './routes/partners'
 import learningRoutes from './routes/learning'
-
+import researchRoutes from './routes/research'
+import donationRoutes from './routes/donations'
+import paymentRoutes from './routes/payments'
+import financeRoutes from './routes/finance'
+import portalEventRoutes from './routes/portalEvents'
+import paymentInfoRoutes from './routes/paymentInfo'
+import libaryRoutes from './routes/library'
 
 
 export const app = express()
@@ -134,6 +140,16 @@ app.use('/api/admin/staff', adminStaffRoutes)
 app.use('/api/public/partners', publicPartnersRouter)
 app.use('/api/admin/partners', adminPartnersRouter)
 app.use('/api/learning', learningRoutes)
+app.use('/api/research', researchRoutes)
+app.use('/api/donations', donationRoutes)
+app.use('/api/payments', paymentRoutes)
+app.use('/api/finance', financeRoutes)
+app.use('/api/portal/events', portalEventRoutes)
+app.use('/api/payment-info', paymentInfoRoutes)
+app.use('/api/library', libaryRoutes)
+
+
+
 
 
 app.use('/api', (_req, res) => {

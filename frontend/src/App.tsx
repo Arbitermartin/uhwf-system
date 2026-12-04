@@ -69,6 +69,13 @@ import {
 import StaffWorkPage from './pages/admin/StaffWorkPage'
 import PartnersPage from './pages/admin/PartnersPage'
 import LearningPage from './pages/shared/LearningPage'
+import ResearchPage from './pages/shared/ResearchPage'
+import FinancePage from './pages/admin/FinancePage'
+import PaymentsPage from './pages/shared/PaymentsPage'
+import MemberEvents from './pages/member/MemberEvents'
+import MemberNews, { MemberNewsArticle } from './pages/member/MemberNews'
+import LibraryPage from './pages/shared/LibraryPage'
+
 
 
 
@@ -153,6 +160,7 @@ function App() {
           <Route path="courses" element={<CoursesPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="staff-work" element={<StaffWorkPage />} />
+          <Route path="payments" element={<FinancePage />} />
           <Route path="messages" element={<MessagesPage />} />
           <Route path="news" element={<ContentPage tab="news" />} />
           <Route path="events" element={<ContentPage tab="events" />} />
@@ -161,8 +169,10 @@ function App() {
           <Route path="partners" element={<PartnersPage />} />
           <Route path="profile" element={<ProfilePage />} />
           <Route path="notifications" element={<NotificationsPage />} />
+          <Route path="research" element={<ResearchPage />} />
           <Route path="learning" element={<LearningPage />} />
           <Route path="videos" element={<VideosPage />} />
+          <Route path="library" element={<LibraryPage />} />
           {adminPlaceholders.map((path) => (
             <Route key={path} path={path} element={<ComingSoon />} />
           ))}
@@ -180,12 +190,15 @@ function App() {
             <Route path="profile" element={<ProfilePage />} />
             <Route path="notifications" element={<NotificationsPage />} />
             <Route path="ideas" element={<IdeasPage />} />
+            <Route path="payments" element={<PaymentsPage />} />
+            <Route path="library" element={<LibraryPage />} />
             {studentPlaceholders.map((path) => (
               <Route key={path} path={path} element={<ComingSoon />} />
             ))}
             <Route element={<ApprovedOnly />}>
               <Route path="courses" element={<StudentCourses />} />
               <Route path="results" element={<StudentResults />} />
+              <Route path="research" element={<ResearchPage />} />
               <Route path="learning" element={<LearningPage />} />
               <Route path="timetable" element={<StudentTimetable />} />
             </Route>
@@ -206,8 +219,10 @@ function App() {
           <Route path="support" element={<ReportProblem />} />
           <Route path="profile" element={<ProfilePage />} />
           <Route path="notifications" element={<NotificationsPage />} />
+          <Route path="research" element={<ResearchPage />} />
           <Route path="learning" element={<LearningPage />} />
           <Route path="ideas" element={<IdeasPage />} />
+          <Route path="library" element={<LibraryPage />} />
           {lecturerPlaceholders.map((path) => (
             <Route key={path} path={path} element={<ComingSoon />} />
           ))}
@@ -226,9 +241,11 @@ function App() {
           <Route path="support" element={<ReportProblem />} />
           <Route path="profile" element={<ProfilePage />} />
           <Route path="notifications" element={<NotificationsPage />} />
+          <Route path="research" element={<ResearchPage />} />
           <Route path="innovations" element={<InnovationReview />} />
           <Route path="learning" element={<LearningPage />} />
           <Route path="ideas" element={<IdeasPage />} />
+          <Route path="library" element={<LibraryPage />} />
           {ictPlaceholders.map((path) => (
             <Route key={path} path={path} element={<ComingSoon />} />
           ))}
@@ -241,10 +258,12 @@ function App() {
           <Route index element={<EmployeeDashboard />} />
           <Route path="password" element={<ChangePassword />} />
           <Route path="support" element={<ReportProblem />} />
+          <Route path="payments" element={<FinancePage />} />
           <Route path="profile" element={<ProfilePage />} />
           <Route path="notifications" element={<NotificationsPage />} />
           <Route path="innovations" element={<InnovationReview />} />
           <Route path="ideas" element={<IdeasPage />} />
+          <Route path="library" element={<LibraryPage />} />
           <Route path="tasks" element={<EmployeeTasksPage />} />
           <Route path="attendance" element={<EmployeeAttendancePage />} />
           <Route path="leave" element={<EmployeeLeavePage />} />
@@ -262,6 +281,12 @@ function App() {
           <Route path="profile" element={<ProfilePage />} />
           <Route path="notifications" element={<NotificationsPage />} />
           <Route path="ideas" element={<IdeasPage />} />
+          <Route path="payments" element={<PaymentsPage />} />
+          <Route path="events" element={<MemberEvents />} />
+          <Route path="news" element={<MemberNews />} />
+          <Route path="news/:id" element={<MemberNewsArticle />} />
+          <Route path="donate" element={<PaymentsPage mode="donate" />} />
+          <Route path="library" element={<LibraryPage />} />
         </Route>
       </Route>
     </Routes>

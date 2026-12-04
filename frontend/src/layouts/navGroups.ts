@@ -119,30 +119,30 @@ type GroupRule = { label: string; icon: IconType; paths: string[] }
 export const groupRules: Record<Role, GroupRule[]> = {
     admin: [
         { label: 'People', icon: FaUsers, paths: ['users', 'students', 'lecturers', 'employees', 'partners'] },
-        { label: 'Academics', icon: FaGraduationCap, paths: ['courses', 'enrollments', 'applications'] },
-        { label: 'Staff and jobs', icon: FaBriefcase, paths: ['staff-work', 'careers'] },
+        { label: 'Academics', icon: FaGraduationCap, paths: ['courses', 'enrollments', 'applications', 'research'] },
+        { label: 'Staff and jobs', icon: FaBriefcase, paths: ['staff-work', 'careers', 'library'] },
         { label: 'Website', icon: FaGlobe, paths: ['news', 'events', 'videos', 'messages'] },
     ],
     student: [
-        { label: 'Study', icon: FaGraduationCap, paths: ['courses', 'learning', 'timetable', 'results'] },
-        { label: 'My account', icon: FaUserCircle, paths: ['profile', 'notifications', 'support'] },
+        { label: 'Study', icon: FaGraduationCap, paths: ['courses', 'learning', 'timetable', 'results', 'research', 'library'] },
+        { label: 'My account', icon: FaUserCircle, paths: ['profile', 'payments', 'notifications', 'support'] },
     ],
     lecturer: [
-        { label: 'Teaching', icon: FaChalkboardTeacher, paths: ['courses', 'learning', 'attendance', 'assignments', 'grades', 'timetable'] },
+        { label: 'Teaching', icon: FaChalkboardTeacher, paths: ['courses', 'learning', 'attendance', 'assignments', 'grades', 'timetable', 'research', 'library'] },
         { label: 'Communication', icon: FaGlobe, paths: ['announcements', 'messages'] },
     ],
     employee: [
-        { label: 'My work', icon: FaBriefcase, paths: ['tasks', 'attendance', 'leave'] },
+        { label: 'My work', icon: FaBriefcase, paths: ['tasks', 'attendance', 'leave', 'library'] },
         { label: 'Communication', icon: FaGlobe, paths: ['announcements', 'messages'] },
     ],
     ict: [
         { label: 'Support', icon: FaLifeRing, paths: ['tickets', 'accounts'] },
-        { label: 'System', icon: FaServer, paths: ['logs', 'backups', 'server', 'database', 'maintenance', 'security'] },
+        { label: 'System', icon: FaServer, paths: ['logs', 'backups', 'server', 'database', 'maintenance', 'security', 'research', 'library'] },
         { label: 'Settings', icon: FaCog, paths: ['settings'] },
     ],
     member: [
-        { label: 'Community', icon: FaGlobe, paths: ['events', 'news', 'donate', 'ideas'] },
-        { label: 'My account', icon: FaUserCircle, paths: ['notifications', 'profile', 'support'] },
+        { label: 'Community', icon: FaGlobe, paths: ['events', 'news', 'donate', 'library', 'ideas'] },
+        { label: 'My account', icon: FaUserCircle, paths: ['notifications', 'profile', 'payments', 'support'] },
     ],
 }
 

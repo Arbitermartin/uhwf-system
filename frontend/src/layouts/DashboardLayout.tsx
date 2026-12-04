@@ -31,7 +31,7 @@ import {
     FaHome,
     FaHeart,
     FaTicketAlt, FaCloudUploadAlt, FaShieldAlt, FaServer, FaDatabase, FaTools,
-    FaTasks, FaClock, FaCalendarCheck, FaLifeRing, FaHandshake, FaBookOpen,
+    FaTasks, FaClock, FaCalendarCheck, FaLifeRing, FaHandshake, FaBookOpen, FaFlask, FaMoneyBillWave, FaReceipt, FaFolderOpen
 } from 'react-icons/fa'
 import { ApplicationContext } from '../context/application-context'
 import logo from '../assets/uhwf-logo.webp'
@@ -59,8 +59,11 @@ const navByRole: Record<Role, NavItem[]> = {
         { label: 'Videos', to: '/admin/videos', icon: FaVideo },
         { label: 'Applications', to: '/admin/applications', icon: FaFileAlt },
         { label: 'Staff work', to: '/admin/staff-work', icon: FaBriefcase },
+        { label: 'Library', to: '/admin/library', icon: FaFolderOpen },
+        { label: 'Payments', to: '/admin/payments', icon: FaMoneyBillWave },
         { label: 'Messages', to: '/admin/messages', icon: FaEnvelope },
         { label: 'Knowledge base', to: '/admin/learning', icon: FaBookOpen },
+        { label: 'Research Center', to: '/admin/research', icon: FaFlask },
         { label: 'Settings', to: '/admin/settings', icon: FaCog },
 
     ],
@@ -68,11 +71,14 @@ const navByRole: Record<Role, NavItem[]> = {
         { label: 'Dashboard', to: '/student', icon: FaTachometerAlt, end: true },
         { label: 'My application', to: '/student/application', icon: FaFileAlt },
         { label: 'Notifications', to: '/student/notifications', icon: FaBell },
+        { label: 'Library', to: '/student/library', icon: FaFolderOpen },
+        { label: 'Research Center', to: '/student/research', icon: FaFlask, needsApproval: true },
         { label: 'Profile', to: '/student/profile', icon: FaUser },
         { label: 'My courses', to: '/student/courses', icon: FaBook, needsApproval: true },
         { label: 'Timetable', to: '/student/timetable', icon: FaCalendarAlt, needsApproval: true },
         { label: 'Innovation', to: '/student/ideas', icon: FaLightbulb },
         { label: 'Results', to: '/student/results', icon: FaChartBar, needsApproval: true },
+        { label: 'My payments', to: '/student/payments', icon: FaReceipt },
         // student
         { label: 'My learning', to: '/student/learning', icon: FaBookOpen, needsApproval: true },
     ],
@@ -86,6 +92,8 @@ const navByRole: Record<Role, NavItem[]> = {
         { label: 'Innovation', to: '/lecturer/ideas', icon: FaLightbulb },
         { label: 'Messages', to: '/lecturer/messages', icon: FaEnvelope },
         { label: 'Knowledge base', to: '/lecturer/learning', icon: FaBookOpen },
+        { label: 'Library', to: '/lecturer/library', icon: FaFolderOpen },
+        { label: 'Research Center', to: '/lecturer/research', icon: FaFlask },
         { label: 'Timetable', to: '/lecturer/timetable', icon: FaCalendarAlt },
 
     ],
@@ -95,9 +103,11 @@ const navByRole: Record<Role, NavItem[]> = {
         { label: 'Attendance', to: '/employee/attendance', icon: FaClock },
         { label: 'Leave requests', to: '/employee/leave', icon: FaCalendarCheck },
         { label: 'Announcements', to: '/employee/announcements', icon: FaBullhorn },
+        { label: 'Library', to: '/employee/library', icon: FaFolderOpen },
         { label: 'Innovation', to: '/employee/ideas', icon: FaLightbulb },
         { label: 'Visitor ideas', to: '/employee/innovations', icon: FaLightbulb },
         { label: 'Messages', to: '/employee/messages', icon: FaEnvelope },
+        { label: 'Payments and donations', to: '/employee/payments', icon: FaMoneyBillWave },
         { label: 'Report a problem', to: '/employee/support', icon: FaLifeRing },
         { label: 'Knowledge base', to: '/employee/learning', icon: FaBookOpen },
     ],
@@ -107,6 +117,7 @@ const navByRole: Record<Role, NavItem[]> = {
         { label: 'System logs', to: '/ict/logs', icon: FaFileAlt },
         { label: 'Backup and restore', to: '/ict/backups', icon: FaCloudUploadAlt },
         { label: 'User accounts', to: '/ict/accounts', icon: FaUsers },
+        { label: 'Library', to: '/ict/library', icon: FaFolderOpen },
         { label: 'Innovation', to: '/ict/ideas', icon: FaLightbulb },
         { label: 'Visitor ideas', to: '/ict/innovations', icon: FaLightbulb },
         { label: 'Security', to: '/ict/security', icon: FaShieldAlt },
@@ -115,6 +126,7 @@ const navByRole: Record<Role, NavItem[]> = {
         { label: 'Maintenance', to: '/ict/maintenance', icon: FaTools },
         { label: 'Settings', to: '/ict/settings', icon: FaCog },
         { label: 'Knowledge base', to: '/ict/learning', icon: FaBookOpen },
+        { label: 'Research Center', to: '/ict/research', icon: FaFlask },
     ],
     member: [
         { label: 'Dashboard', to: '/member', icon: FaHome, end: true },

@@ -76,6 +76,7 @@ enum TaskStatus {
   submitted
   returned
 }
+
 enum TaskDecision {
   accepted
   returned
@@ -141,31 +142,85 @@ enum JobApplicationStatus {
   hired
 }
 
+enum ResearchStatus {
+  draft
+  submitted
+  in_review
+  changes_needed
+  scored
+  implementation
+  completed
+}
+
+enum ResearchDecision {
+  changes_needed
+  accepted
+}
+
+//=======new enum for payment=====
+enum PaymentKind {
+  donation
+  membership
+  student
+}
+
+enum LedgerStatus {
+  pending
+  confirmed
+  rejected
+}
+
+//====== new enum for student upload documents.
+enum DocKind {
+  research
+  dataset
+  report
+}
+
+enum DocStage {
+  submitted
+  in_review
+  changes_requested
+  approved
+  rejected
+}
+
 // ============================ People ============================
 
 model User {
-  id                 Int              @id @default(autoincrement())
+  id                 Int                @id @default(autoincrement())
   fullName           String
-  email              String           @unique
+  email              String             @unique
   phone              String?
   gender             Gender?
   passwordHash       String
   role               Role
-  status             UserStatus       @default(active)
+  status             UserStatus         @default(active)
   photoUrl           String?
   lastLoginAt        DateTime?
   passwordResets     PasswordReset[]
-  innovationReviews  InnovationIdea[] @relation("InnovationReviewer")
-  ideas        Idea[]
-  ideaFeedback IdeaFeedback[]
-  taskSubmissions TaskSubmission[]
-  taskComments    TaskComment[]
-    learningNotes LearningNote[]
+  innovationReviews  InnovationIdea[]   @relation("InnovationReviewer")
+  ideas              Idea[]
+  ideaFeedback       IdeaFeedback[]
+  taskSubmissions    TaskSubmission[]
+  taskComments       TaskComment[]
+  learningNotes      LearningNote[]
+  //new for research.
+  researchTopics     ResearchTopic[]    @relation("ResearchTopicCreator")
+  researchOwned      Research[]         @relation("ResearchStudent")
+  researchSupervised Research[]         @relation("ResearchSupervisor")
+  researchFeedback   ResearchFeedback[]
+  researchUpdates    ResearchUpdate[]
+
+  libraryDocuments LibraryDocument[]
+  documentReviews  DocumentReview[]
+
+  eventRegistrations EventRegistration[]
   // true for new accounts and after an admin reset: the user must choose their own password
-  mustChangePassword Boolean          @default(false)
+  mustChangePassword Boolean             @default(false)
   passwordChangedAt  DateTime?
   // raising this number signs the user out everywhere (old login cookies stop working)
-  tokenVersion       Int              @default(0)
+  tokenVersion       Int                 @default(0)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -179,6 +234,9 @@ model User {
 
   application          Application?  @relation("ApplicationOwner")
   reviewedApplications Application[] @relation("ApplicationReviewer")
+
+  payments        PaymentRecord[] @relation("PayerUser")
+  decidedPayments PaymentRecord[] @relation("PaymentDecider")
 
   markedAttendance AttendanceRecord[]
   workDays         WorkDay[]
@@ -289,6 +347,7 @@ model Course {
   announcements      Announcement[]
   timetableSlots     TimetableSlot[]
   learningNotes      LearningNote[]
+  researchTopics     ResearchTopic[]
 
   @@index([departmentId])
   @@index([lecturerId])
@@ -438,9 +497,9 @@ model Submission {
   assignmentId Int
   studentId    Int
   fileUrl      String?
-  fileName   String?
-  note       String?
-  handedInAt DateTime?
+  fileName     String?
+  note         String?
+  handedInAt   DateTime?
   submittedAt  DateTime  @default(now())
   score        Float?
   gradedAt     DateTime?
@@ -468,16 +527,16 @@ model WorkDay {
 }
 
 model Task {
-  id           Int        @id @default(autoincrement())
+  id           Int              @id @default(autoincrement())
   title        String
-  priority     Priority   @default(medium)
-  dueDate      DateTime   @db.Date
-  status       TaskStatus @default(todo)
-  submissions TaskSubmission[]
-  comments    TaskComment[]
+  priority     Priority         @default(medium)
+  dueDate      DateTime         @db.Date
+  status       TaskStatus       @default(todo)
+  submissions  TaskSubmission[]
+  comments     TaskComment[]
   assignedToId Int
   assignedById Int
-  createdAt    DateTime   @default(now())
+  createdAt    DateTime         @default(now())
 
   assignedTo User @relation("TaskAssignee", fields: [assignedToId], references: [id], onDelete: Cascade)
   assignedBy User @relation("TaskCreator", fields: [assignedById], references: [id])
@@ -666,7 +725,8 @@ model Event {
   eventDate   DateTime
   createdAt   DateTime @default(now())
 
-  createdBy User @relation(fields: [createdById], references: [id])
+  createdBy     User                @relation(fields: [createdById], references: [id])
+  registrations EventRegistration[]
 
   @@index([eventDate])
   @@map("events")
@@ -970,4 +1030,208 @@ model LearningNote {
   @@index([courseId, createdAt])
   @@index([authorId])
   @@map("learning_notes")
+}
+
+model ResearchTopic {
+  id          Int       @id @default(autoincrement())
+  title       String
+  description String
+  courseId    Int?
+  createdById Int
+  deadline    DateTime? @db.Date
+  maxScore    Int       @default(100)
+  open        Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+
+  course    Course?    @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  createdBy User       @relation("ResearchTopicCreator", fields: [createdById], references: [id])
+  research  Research[]
+
+  @@index([open, createdAt])
+  @@map("research_topics")
+}
+
+model Research {
+  id            Int            @id @default(autoincrement())
+  studentId     Int
+  topicId       Int?
+  supervisorId  Int?
+  title         String
+  abstract      String
+  status        ResearchStatus @default(draft)
+  finalScore    Float?
+  scoredById    Int?
+  scoredAt      DateTime?
+  implOwnerId   Int?
+  implPlan      String?
+  implProgress  Int            @default(0)
+  implStartedAt DateTime?
+  implDoneAt    DateTime?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  student    User               @relation("ResearchStudent", fields: [studentId], references: [id], onDelete: Cascade)
+  supervisor User?              @relation("ResearchSupervisor", fields: [supervisorId], references: [id], onDelete: SetNull)
+  topic      ResearchTopic?     @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  versions   ResearchVersion[]
+  feedback   ResearchFeedback[]
+  updates    ResearchUpdate[]
+
+  @@unique([studentId, topicId])
+  @@index([status, updatedAt])
+  @@index([supervisorId])
+  @@map("research")
+}
+
+model ResearchVersion {
+  id            Int      @id @default(autoincrement())
+  researchId    Int
+  number        Int
+  reportPath    String?
+  reportName    String?
+  datasetPath   String?
+  datasetName   String?
+  datasetSize   Int?
+  datasetSha256 String?
+  datasetNote   String?
+  note          String?
+  createdAt     DateTime @default(now())
+
+  research Research           @relation(fields: [researchId], references: [id], onDelete: Cascade)
+  feedback ResearchFeedback[]
+
+  @@unique([researchId, number])
+  @@map("research_versions")
+}
+
+model ResearchFeedback {
+  id         Int               @id @default(autoincrement())
+  researchId Int
+  versionId  Int?
+  authorId   Int
+  body       String
+  decision   ResearchDecision?
+  createdAt  DateTime          @default(now())
+
+  research Research         @relation(fields: [researchId], references: [id], onDelete: Cascade)
+  version  ResearchVersion? @relation(fields: [versionId], references: [id], onDelete: SetNull)
+  author   User             @relation(fields: [authorId], references: [id])
+
+  @@index([researchId, createdAt])
+  @@map("research_feedback")
+}
+
+model ResearchUpdate {
+  id         Int      @id @default(autoincrement())
+  researchId Int
+  authorId   Int
+  body       String
+  progress   Int
+  createdAt  DateTime @default(now())
+
+  research Research @relation(fields: [researchId], references: [id], onDelete: Cascade)
+  author   User     @relation(fields: [authorId], references: [id])
+
+  @@index([researchId, createdAt])
+  @@map("research_updates")
+}
+
+model PaymentRecord {
+  id           Int          @id @default(autoincrement())
+  kind         PaymentKind
+  userId       Int?
+  payerName    String
+  payerEmail   String?
+  payerPhone   String?
+  amount       Int
+  method       String
+  reference    String
+  paidOn       DateTime     @db.Date
+  purpose      String?
+  message      String?
+  anonymous    Boolean      @default(false)
+  proofPath    String?
+  proofName    String?
+  status       LedgerStatus @default(pending)
+  receiptNo    String?      @unique
+  decidedById  Int?
+  decidedAt    DateTime?
+  decisionNote String?
+  createdAt    DateTime     @default(now())
+
+  user      User? @relation("PayerUser", fields: [userId], references: [id], onDelete: SetNull)
+  decidedBy User? @relation("PaymentDecider", fields: [decidedById], references: [id], onDelete: SetNull)
+
+  @@unique([method, reference])
+  @@index([status])
+  @@index([kind])
+  @@index([createdAt])
+  @@map("payment_records")
+}
+
+// Somebody registered to come to an event. One registration per person per event.
+model EventRegistration {
+  id        Int      @id @default(autoincrement())
+  eventId   Int
+  userId    Int
+  createdAt DateTime @default(now())
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, userId])
+  @@index([userId])
+  @@map("event_registrations")
+}
+
+model LibraryDocument {
+  id         Int       @id @default(autoincrement())
+  authorId   Int
+  kind       DocKind
+  title      String
+  summary    String
+  stage      DocStage  @default(submitted)
+  approvedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  author   User              @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  versions DocumentVersion[]
+  reviews  DocumentReview[]
+
+  @@index([authorId])
+  @@index([stage])
+  @@index([kind])
+  @@map("library_documents")
+}
+
+model DocumentVersion {
+  id         Int      @id @default(autoincrement())
+  documentId Int
+  filePath   String
+  fileName   String
+  ext        String
+  sizeBytes  Int
+  note       String?
+  createdAt  DateTime @default(now())
+
+  document LibraryDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([documentId])
+  @@map("document_versions")
+}
+
+model DocumentReview {
+  id         Int       @id @default(autoincrement())
+  documentId Int
+  authorId   Int
+  comment    String
+  decision   DocStage?
+  createdAt  DateTime  @default(now())
+
+  document LibraryDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  author   User            @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([documentId])
+  @@map("document_reviews")
 }

@@ -41,7 +41,7 @@ export const IdleWarning = ({ secondsLeft, onStay, onLogout }: Props) => (
             <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
                 <button
                     onClick={onStay}
-                    style={{ padding: '10px 18px', borderRadius: 8, border: 0, background: '#0b5ed7', color: '#fff', cursor: 'pointer' }}
+                    style={{ padding: '10px 18px', borderRadius: 8, border: 0, background: '#cc3300 ', color: '#fff', cursor: 'pointer' }}
                 >
                     Continue in dashboard
                 </button>
